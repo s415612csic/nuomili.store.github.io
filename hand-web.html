@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nuomili store｜作品預覽 </title>
+
+<style>
+/* ===== 全域設定 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Serif TC", "Georgia", serif;
+    /* 借鑑圖6：柔和干燥玫瑰粉底色 + 精緻蕾絲花邊背景 */
+    background-color: #e6bfc5;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.25) 0%, transparent 70%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 2px, transparent 2px, transparent 10px);
+    min-height: 100vh;
+    color: #7c5c53;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== 頂端導覽列（延續主站風格） ===== */
+.header {
+    width: 100%;
+    height: 76px;
+    background-color: #403f44;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.back-btn {
+    color: #f3cbd5;
+    text-decoration: none;
+    font-size: 15px;
+    border: 1px solid #e9c5ce;
+    padding: 7px 16px;
+    border-radius: 6px;
+    transition: 0.3s;
+    letter-spacing: 1px;
+}
+
+.back-btn:hover {
+    background-color: #57545b;
+    color: #f7e8a8;
+}
+
+.logo {
+    color: #f0cbd2;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.logo:hover {
+    color: #f7e8a8;
+}
+
+/* ===== 借鑑圖6：白色雕花蕾絲外框畫布 ===== */
+.lace-frame-container {
+    max-width: 1080px;
+    width: 92%;
+    margin: 42px auto 60px;
+    padding: 46px 40px 54px;
+    background-color: #fcf7f5;
+    border-radius: 26px;
+    position: relative;
+    /* 雙層蕾絲花邊與立體陰影效果 */
+    border: 8px solid #ffffff;
+    outline: 3px dashed #f3dfe2;
+    outline-offset: -14px;
+    box-shadow: 
+        0 0 0 6px rgba(255, 255, 255, 0.7),
+        0 14px 36px rgba(124, 92, 83, 0.18);
+}
+
+/* 四角復古小蝴蝶結 / 花飾點綴 */
+.lace-frame-container::before,
+.lace-frame-container::after {
+    content: "✿ 𓂃 𓈒𓏸 ✿";
+    display: block;
+    text-align: center;
+    color: #cfa5ad;
+    font-size: 16px;
+    letter-spacing: 6px;
+}
+
+.lace-frame-container::before {
+    margin-bottom: 16px;
+}
+
+.lace-frame-container::after {
+    margin-top: 32px;
+}
+
+/* ===== 標題區（借鑑圖6頂部手寫感標頭） ===== */
+.gallery-header {
+    text-align: center;
+    margin-bottom: 34px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #e2c5c9;
+}
+
+.gallery-subtitle {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 2.5px;
+    color: #b48a91;
+    margin-bottom: 8px;
+}
+
+.gallery-title {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #8c6359;
+    letter-spacing: 2px;
+    font-weight: normal;
+}
+
+.gallery-desc {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #a3847c;
+    letter-spacing: 1.5px;
+}
+
+/* ===== 作品網格排版（圖1 ~ 圖5） ===== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    justify-items: center;
+}
+
+/* 讓第二排的 2 張卡片置中對齊，呈現海報般對稱美感 */
+@media (min-width: 821px) {
+    .gallery-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    .artwork-card:nth-child(1) { grid-column: 1 / 3; }
+    .artwork-card:nth-child(2) { grid-column: 3 / 5; }
+    .artwork-card:nth-child(3) { grid-column: 5 / 7; }
+    .artwork-card:nth-child(4) { grid-column: 2 / 4; }
+    .artwork-card:nth-child(5) { grid-column: 4 / 6; }
+}
+
+/* ===== 單張作品海報卡片 ===== */
+.artwork-card {
+    width: 100%;
+    max-width: 290px;
+    background-color: #ffffff;
+    padding: 12px 12px 16px;
+    border-radius: 14px;
+    border: 1px solid #edd6d9;
+    box-shadow: 0 6px 18px rgba(140, 99, 89, 0.1);
+    text-align: center;
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease;
+    cursor: pointer;
+}
+
+.artwork-card:hover {
+    box-shadow: 0 12px 26px rgba(140, 99, 89, 0.18);
+}
+
+/* 統一裁切為 2:3 比例的圖片容器 */
+.image-box {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #f6ecea;
+    border: 1px solid #f2e1e4;
+    position: relative;
+}
+
+/* 圖片本體：2:3 裁切 + 滑鼠觸碰輕微放大反饋 */
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.artwork-card:hover .image-box img {
+    transform: scale(1.07);
+}
+
+/* 卡片底部復古標籤文字 */
+.artwork-caption {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #8c6359;
+    letter-spacing: 1.2px;
+}
+
+.artwork-tag {
+    display: inline-block;
+    margin-top: 4px;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    color: #b89197;
+    letter-spacing: 1px;
+}
+
+/* ===== 平板與手機版適應 ===== */
+@media (max-width: 820px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    .lace-frame-container {
+        padding: 32px 22px 40px;
+    }
+}
+
+@media (max-width: 520px) {
+    .header {
+        height: 65px;
+        padding: 0 18px;
+    }
+    .logo {
+        font-size: 21px;
+    }
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .gallery-title {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== 頂端導覽列 ===== -->
+<header class="header">
+    <a href="nuomili store.html" class="back-btn">← 返回首頁</a>
+    <a href="nuomili store.html" class="logo">nuomili store</a>
+</header>
+
+<!-- ===== 蕾絲雕花外框展示區 ===== -->
+<main class="lace-frame-container">
+
+    <div class="gallery-header">
+        <p class="gallery-subtitle">@nuomili.store ⋆ ˚｡⋆୨୧˚</p>
+        <h1 class="gallery-title">Handmade Collection</h1>
+        <p class="gallery-desc">手作包袋與日常甜美選物｜作品一覽</p>
+    </div>
+
+    <!-- 圖 1 ~ 圖 5 網格（統一 2:3 比例裁切） -->
+    <section class="gallery-grid">
+
+        <!-- 圖 1 (11.jpg) -->
+        <article class="artwork-card">
+            <div class="image-box">
+                <img src="hand-1/11.jpg" alt="蕾絲蝴蝶結雙層荷葉肩背包">
+            </div>
+            <h2 class="artwork-caption">可可蕾絲蝴蝶結肩背包</h2>
+            <span class="artwork-tag">No. 01 — Sweet Ribbon</span>
+        </article>
+
+        <!-- 圖 2 (22.jpg) -->
+        <article class="artwork-card">
+            <div class="image-box">
+                <img src="hand-1/22.jpg" alt="黑白琴鍵音符吊飾手提包">
+            </div>
+            <h2 class="artwork-caption">古典琴鍵音符手提包</h2>
+            <span class="artwork-tag">No. 02 — Piano Melody</span>
+        </article>
+
+        <!-- 圖 3 (33.jpg) -->
+        <article class="artwork-card">
+            <div class="image-box">
+                <img src="hand-1/33.jpg" alt="青蘋果格紋拼布斜背包">
+            </div>
+            <h2 class="artwork-caption">森系青蘋果拼布斜背包</h2>
+            <span class="artwork-tag">No. 03 — Green Apple</span>
+        </article>
+
+        <!-- 圖 4 (44.jpg) -->
+        <article class="artwork-card">
+            <div class="image-box">
+                <img src="hand-1/44.jpg" alt="小熊蛋糕蕾絲窗簾筆袋">
+            </div>
+            <h2 class="artwork-caption">小熊蛋糕蕾絲窗簾收納包</h2>
+            <span class="artwork-tag">No. 04 — Café Curtain</span>
+        </article>
+
+        <!-- 圖 5 (66.jpg) -->
+        <article class="artwork-card">
+            <div class="image-box">
+                <img src="hand-1/66.jpg" alt="草莓奶油蛋糕蕾絲手作包">
+            </div>
+            <h2 class="artwork-caption">草莓奶油蛋糕祝福手作包</h2>
+            <span class="artwork-tag">No. 05 — Berry Cake</span>
+        </article>
+
+    </section>
+
+</main>
+
+</body>
+</html>

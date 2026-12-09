@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nuomili Creative Goods — 文創小物作品預覽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ===== 全域設定與圖六法式蕾絲下午茶氛圍 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Serif TC", "Cormorant Garamond", serif;
+    background-color: #dfd4cc;
+    background-image:
+        radial-gradient(circle at 20% 15%, rgba(255, 250, 246, 0.7) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(224, 200, 194, 0.55) 0%, transparent 50%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.14) 0px,
+            rgba(255, 255, 255, 0.14) 2px,
+            transparent 2px,
+            transparent 12px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.14) 0px,
+            rgba(255, 255, 255, 0.14) 2px,
+            transparent 2px,
+            transparent 12px
+        );
+    min-height: 100vh;
+    color: #5c4942;
+    padding-bottom: 70px;
+}
+
+/* ===== 頂標：nuomili 文創小物的英文字標 + 回首頁按鈕 ===== */
+.top-banner {
+    width: 100%;
+    background: linear-gradient(180deg, rgba(255, 252, 250, 0.96) 0%, rgba(248, 240, 236, 0.92) 100%);
+    border-bottom: 1px solid rgba(166, 134, 122, 0.28);
+    box-shadow: 0 4px 20px rgba(92, 73, 66, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+}
+
+.banner-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* 回首頁按鈕 + 鼠標觸碰懸停發光效果 */
+.back-home-btn {
+    font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #6d544a;
+    text-decoration: none;
+    letter-spacing: 1px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(155, 126, 114, 0.45);
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 10px rgba(109, 84, 74, 0.08);
+    transition: all 0.28s ease;
+    white-space: nowrap;
+}
+
+.back-home-btn:hover {
+    background-color: #fffdf9;
+    color: #523d35;
+    border-color: #ffe135;
+    transform: translateY(-1px);
+    box-shadow:
+        0 0 12px rgba(255, 225, 53, 0.75),
+        0 0 24px rgba(243, 203, 213, 0.65);
+}
+
+.brand-header-en {
+    text-align: center;
+    flex: 1;
+}
+
+.brand-title-en {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(24px, 3.6vw, 36px);
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: 2.2px;
+    color: #6b5248;
+    line-height: 1.15;
+}
+
+.brand-subtitle-en {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(12px, 1.5vw, 15px);
+    letter-spacing: 3.4px;
+    text-transform: uppercase;
+    color: #9b7e72;
+    margin-top: 3px;
+}
+
+.header-spacer {
+    width: 118px;
+}
+
+/* ===== 圖六蕾絲雕花外框主畫布 ===== */
+.lace-canvas {
+    max-width: 1040px;
+    width: 92%;
+    margin: 44px auto 0;
+    background-color: #faf5f2;
+    border-radius: 28px;
+    padding: 46px 38px 54px;
+    position: relative;
+    border: 10px solid #ffffff;
+    box-shadow:
+        0 0 0 2px rgba(176, 144, 132, 0.3),
+        0 0 0 12px rgba(255, 255, 255, 0.65),
+        0 18px 42px rgba(92, 73, 66, 0.14);
+}
+
+/* 蕾絲鏤空花邊裝飾線 */
+.lace-canvas::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 20px;
+    border: 2px dashed rgba(176, 144, 132, 0.45);
+    pointer-events: none;
+}
+
+/* 頂部法式小花飾與期間小標 */
+.selection-meta {
+    text-align: center;
+    margin-bottom: 38px;
+    position: relative;
+}
+
+.lace-ornament {
+    font-size: 15px;
+    letter-spacing: 6px;
+    color: #b39286;
+    margin-bottom: 10px;
+}
+
+.selection-heading {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(26px, 3.5vw, 34px);
+    font-weight: 500;
+    color: #6d544a;
+    letter-spacing: 2px;
+}
+
+.selection-divider {
+    margin-top: 10px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #9a7d71;
+}
+
+/* ===== 1-5 圖文創小物作品展示區 ===== */
+.goods-showcase {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 28px;
+    align-items: start;
+}
+
+/* 桌機版讓 5 張卡片呈現錯落優雅的精品陳列（上排 3 張、下排 2 張置中） */
+@media (min-width: 860px) {
+    .goods-showcase {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    .goods-item:nth-child(1) { grid-column: 1 / 3; }
+    .goods-item:nth-child(2) { grid-column: 3 / 5; }
+    .goods-item:nth-child(3) { grid-column: 5 / 7; }
+    .goods-item:nth-child(4) { grid-column: 2 / 4; }
+    .goods-item:nth-child(5) { grid-column: 4 / 6; }
+}
+
+.goods-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.35s ease;
+    cursor: pointer;
+}
+
+.goods-item:hover {
+    transform: translateY(-6px);
+}
+
+/* 圖片框：柔和底色、細緻邊框、懸停發光與圖片放大反饋 */
+.goods-frame {
+    width: 100%;
+    max-width: 270px;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #f2e8e3;
+    border: 2px solid #ffffff;
+    box-shadow: 0 8px 22px rgba(109, 84, 74, 0.12);
+    position: relative;
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.goods-item:hover .goods-frame {
+    border-color: #fff6c2;
+    box-shadow:
+        0 0 16px rgba(255, 225, 53, 0.65),
+        0 0 32px rgba(243, 203, 213, 0.7),
+        0 12px 28px rgba(109, 84, 74, 0.16);
+}
+
+.goods-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.goods-item:hover .goods-frame img {
+    transform: scale(1.07);
+    filter: brightness(1.04);
+}
+
+/* 圖下英文/中文文創小物標示 */
+.goods-label {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.goods-index {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: #a38477;
+}
+
+.goods-name {
+    font-size: 14px;
+    letter-spacing: 1.2px;
+    color: #6b5248;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.goods-item:hover .goods-name {
+    color: #523d35;
+    text-shadow: 0 0 10px rgba(255, 225, 53, 0.55);
+}
+
+/* 底部蕾絲花邊收尾 */
+.lace-footer {
+    margin-top: 44px;
+    text-align: center;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #9e8175;
+}
+
+/* ===== 響應式設計 ===== */
+@media (max-width: 859px) {
+    .goods-showcase {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 18px;
+    }
+    .lace-canvas {
+        padding: 36px 22px 42px;
+    }
+    .header-spacer {
+        display: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .banner-inner {
+        padding: 14px 16px;
+    }
+    .back-home-btn {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+    .goods-showcase {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <!-- 頂標：nuomili 文創小物的英文字標 + 回首頁按鈕 -->
+    <header class="top-banner">
+        <div class="banner-inner">
+            <a href="nuomili store.html" class="back-home-btn">← 回首頁 Home</a>
+            <div class="brand-header-en">
+                <div class="brand-title-en">nuomili Creative Goods</div>
+                <div class="brand-subtitle-en">Art &amp; Craft Selection</div>
+            </div>
+            <div class="header-spacer"></div>
+        </div>
+    </header>
+
+    <!-- 圖六風格蕾絲雕花外框畫布 -->
+    <main class="lace-canvas">
+        <div class="selection-meta">
+            <div class="lace-ornament">❀ ✿ ❀</div>
+            <h1 class="selection-heading">creative goods preview</h1>
+            <div class="selection-divider">— 01 · 02 · 03 · 04 · 05 —</div>
+        </div>
+
+        <!-- 排列 1-5 圖為文創小物的作品預覽 -->
+        <section class="goods-showcase">
+            <figure class="goods-item">
+                <div class="goods-frame">
+                    <img src="wen-1/111.jpg" alt="文創小物作品 1">
+                </div>
+                <figcaption class="goods-label">
+                    <span class="wen-1/111.jpg">No. 01</span>
+                    <span class="goods-name">文創小物作品一</span>
+                </figcaption>
+            </figure>
+
+            <figure class="goods-item">
+                <div class="goods-frame">
+                    <img src="wen-1/222.jpg" alt="文創小物作品 2">
+                </div>
+                <figcaption class="goods-label">
+                    <span class="goods-index">No. 02</span>
+                    <span class="goods-name">文創小物作品二</span>
+                </figcaption>
+            </figure>
+
+            <figure class="goods-item">
+                <div class="goods-frame">
+                    <img src="wen-1/333.jpg" alt="文創小物作品 3">
+                </div>
+                <figcaption class="goods-label">
+                    <span class="goods-index">No. 03</span>
+                    <span class="goods-name">文創小物作品三</span>
+                </figcaption>
+            </figure>
+
+            <figure class="goods-item">
+                <div class="goods-frame">
+                    <img src="wen-1/444.jpg" alt="文創小物作品 4">
+                </div>
+                <figcaption class="goods-label">
+                    <span class="goods-index">No. 04</span>
+                    <span class="goods-name">文創小物作品四</span>
+                </figcaption>
+            </figure>
+
+            <figure class="goods-item">
+                <div class="goods-frame">
+                    <img src="wen-1/555.jpg" alt="文創小物作品 5">
+                </div>
+                <figcaption class="goods-label">
+                    <span class="goods-index">No. 05</span>
+                    <span class="goods-name">文創小物作品五</span>
+                </figcaption>
+            </figure>
+        </section>
+
+        <div class="lace-footer">nuomili store · Handmade &amp; Creative Objects</div>
+    </main>
+
+</body>
+</html>
